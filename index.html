@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kero Playlist</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .player-card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+        h1 { color: #38bdf8; margin-bottom: 25px; font-size: 24px; }
+        .playlist { list-style: none; padding: 0; margin-bottom: 20px; }
+        .song-item {
+            background: #334155;
+            margin: 8px 0;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .song-item:hover { background: #475569; transform: scale(1.02); }
+        .song-item.active { background: #38bdf8; color: #0f172a; font-weight: bold; }
+        audio { width: 100%; border-radius: 10px; margin-top: 10px; }
+        .status-text { font-size: 12px; color: #94a3b8; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="player-card">
+    <h1>Kero Playlist</h1>
+    
+    <div class="playlist" id="playlist">
+        <div class="song-item" onclick="playSong('1.mp3.mp3', this)">
+            <span>🎵 sevgiden yazmiyiblar</span>
+        </div>
+        <div class="song-item" onclick="playSong('2.mp3.mp3', this)">
+            <span>🎵 guvenirem bextime</span>
+        </div>
+        <div class="song-item" onclick="playSong('3.mp3.mp3', this)">
+            <span>🎵 belke bizden nese alinar</span>
+        </div>
+    </div>
+
+    <audio id="mainAudio" controls></audio>
+    
+    <div class="status-text" id="status">Mahnı seçilməyib</div>
+</div>
+
+<script>
+    function playSong(fileName, element) {
+        const audio = document.getElementById('mainAudio');
+        const status = document.getElementById('status');
+        const items = document.querySelectorAll('.song-item');
+
+        // Siyahıdakı rəngləri sıfırla
+        items.forEach(item => item.classList.remove('active'));
+        
+        // Seçilən mahnını aktiv et
+        element.classList.add('active');
+        
+        // Mahnını yüklə və oxut
+        audio.src = fileName;
+        status.innerText = "İndi oxunur: " + fileName;
+        
+        audio.play().catch(error => {
+            console.log("Xəta:", error);
+            alert("Fayl tapılmadı! Fayl adının '" + fileName + "' olduğuna əmin ol.");
+        });
+    }
+</script>
+
+</body>
+</html>
